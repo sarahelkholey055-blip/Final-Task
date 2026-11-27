@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Results Management System</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+ <!-- Google Fonts: Nunito -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top App Title (Matches the Screenshot) -->
+  <header class="app-header text-center pt-4 pb-3">
+    <div class="container">
+      <h1 class="main-title fw-bold">Student Results<br class="d-sm-none"> Management System</h1>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row g-4 justify-content-center">
+      
+      <!-- Left Column: Add Student Form (Matches Screenshot Design) -->
+      <div class="col-lg-5 col-md-8">
+        <div class="card app-card shadow-sm border-0">
+          <div class="card-body p-4">
+            
+            <h2 class="form-heading mb-4">Add New Student</h2>
+
+            <!-- Error Box (Red div for errors, initially hidden) -->
+            <div id="errorBox" class="alert alert-danger d-none shadow-sm mb-4" role="alert">
+              <i class="bi bi-exclamation-circle-fill me-2"></i>
+              <span id="errorMessage"></span>
+            </div>
+
+            <!-- Input Form -->
+            <form id="studentForm" onsubmit="event.preventDefault();">
+              
+              <!-- Student Name -->
+              <div class="mb-3">
+                <label for="studentName" class="form-label">Student Name</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="studentName" 
+                  placeholder="Enter student name"
+                  autocomplete="off"
+                >
+              </div>
+
+              <!-- Grade One -->
+              <div class="mb-3">
+                <label for="subject1" class="form-label">Grade One</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="subject1" 
+                  placeholder="Enter grade one" 
+                  min="0" 
+                  max="100"
+                >
+              </div>
+
+              <!-- Grade Two -->
+              <div class="mb-3">
+                <label for="subject2" class="form-label">Grade Two</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="subject2" 
+                  placeholder="Enter grade two" 
+                  min="0" 
+                  max="100"
+                >
+              </div>
+
+              <!-- Grade Three -->
+              <div class="mb-3">
+                <label for="subject3" class="form-label">Grade Three</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="subject3" 
+                  placeholder="Enter grade three" 
+                  min="0" 
+                  max="100"
+                >
+              </div>
+
+              <!-- Attendance -->
+              <div class="mb-4">
+                <label for="attendance" class="form-label">Attendance</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="attendance" 
+                  placeholder="Enter attendance percentage" 
+                  min="0" 
+                  max="100"
+                >
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-grid gap-2 pt-2">
+                <!-- Add Student Button (Blue as in screenshot) -->
+                <button type="button" id="btnAddStudent" class="btn btn-primary btn-add-student py-3 fw-semibold">
+                  Add Student
+                </button>
+                
+                <!-- Activate Grace Committee Button -->
+                <button type="button" id="btnApplyGrace" class="btn btn-outline-warning text-dark fw-semibold py-2 mt-1">
+                  <i class="bi bi-shield-check me-1"></i> Activate Grace Committee
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Results & Grace Committee Report -->
+      <div class="col-lg-7 col-md-10">
+        
+        <!-- Students List Display Area -->
+        <div class="card app-card shadow-sm border-0 mb-4">
+          <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+              <i class="bi bi-people text-primary"></i>
+              <span>Registered Students</span>
+            </h5>
+            <span id="studentsCountBadge" class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2">0 Students</span>
+          </div>
+          <div class="card-body p-3">
+            <div id="studentsListBox">
+              <div class="text-center py-5 text-muted">
+                <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>
+                <p class="mb-0 fw-semibold">No students added yet.</p>
+                <small class="text-secondary">Fill in the form and click "Add Student" to view records.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grace Committee Final Report Area -->
+        <div class="card app-card shadow-sm border-0">
+          <div class="card-header bg-white border-bottom py-3 d-flex align-items-center gap-2">
+            <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+              <i class="bi bi-bar-chart-line text-warning"></i>
+              <span>Grace Committee Final Report</span>
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <div id="reportBox">
+              <div class="text-center py-4 text-muted">
+                <i class="bi bi-file-earmark-bar-graph fs-1 d-block mb-2 opacity-50"></i>
+                <p class="mb-0 fw-semibold">Click "Activate Grace Committee" to generate the report.</p>
+                <small class="text-secondary">Finds students with averages between 40 and 49 and grants +5 grace marks.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-muted border-top bg-white mt-auto">
+    <div class="container">
+      <p class="mb-0 small">Student Results Management System &copy; 2026 | JavaScript Final Project</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Main Application Logic (JavaScript) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

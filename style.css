@@ -1,0 +1,180 @@
+:root {
+  --primary-blue: #0d6efd;
+  --primary-blue-hover: #0b5ed7;
+  --navy-title: #1e3a5f;
+  --dark-text: #2d3748;
+  --muted-text: #6b7280;
+  --input-border: #e2e8f0;
+  --bg-color: #f6f8fc;
+  --card-radius: 20px;
+}
+
+body {
+  font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--dark-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Title */
+.app-header {
+  background: transparent;
+}
+
+.main-title {
+  color: var(--navy-title);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+/* Card Styling */
+.app-card {
+  border-radius: var(--card-radius);
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04) !important;
+  overflow: hidden;
+}
+
+.form-heading {
+  color: #24354a;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+/* Form Controls */
+.form-label {
+  color: #374151;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.form-control {
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--input-border);
+  font-size: 0.95rem;
+  color: #1f2937;
+  background-color: #ffffff;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.form-control:focus {
+  border-color: #3b82f6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.12);
+}
+
+/* Primary Button (Matches Mobile Blue Button) */
+.btn-add-student {
+  background-color: var(--primary-blue);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  letter-spacing: 0.2px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-add-student:hover {
+  background-color: var(--primary-blue-hover);
+  transform: translateY(-1px);
+}
+
+.btn-add-student:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button */
+.btn-outline-warning {
+  border-radius: 12px;
+  border-width: 1.5px;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-warning:hover {
+  background-color: #ffc107;
+  color: #000000 !important;
+}
+
+/* Error Box */
+#errorBox {
+  font-weight: 500;
+  border-radius: 12px;
+  padding: 0.85rem 1.15rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  animation: shake 0.35s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+/* Table Styling */
+.table-custom {
+  vertical-align: middle;
+}
+
+.table-custom thead th {
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 0.85rem;
+}
+
+.table-custom tbody td {
+  padding: 0.85rem;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+/* Report Box Cards */
+.report-card {
+  animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 576px) {
+  .main-title {
+    font-size: 1.65rem;
+  }
+  .app-card {
+    border-radius: 16px;
+  }
+}
